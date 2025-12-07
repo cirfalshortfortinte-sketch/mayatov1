@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mayato Life - RP Fortnite</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+box-sizing: border-box;
+}
+
+.gradient-bg {
+background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+}
+
+.city-bg {
+background: linear-gradient(rgba(30, 27, 75, 0.8), rgba(76, 29, 149, 0.8)),
+url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400"><rect fill="%23374151" x="0" y="200" width="80" height="200"/><rect fill="%234b5563" x="100" y="150" width="60" height="250"/><rect fill="%23374151" x="180" y="180" width="70" height="220"/><rect fill="%236b7280" x="270" y="120" width="50" height="280"/><rect fill="%23374151" x="340" y="160" width="80" height="240"/><rect fill="%234b5563" x="440" y="100" width="60" height="300"/><rect fill="%23374151" x="520" y="140" width="70" height="260"/><rect fill="%236b7280" x="610" y="90" width="50" height="310"/><rect fill="%23374151" x="680" y="170" width="80" height="230"/><rect fill="%234b5563" x="780" y="130" width="60" height="270"/><rect fill="%23374151" x="860" y="110" width="70" height="290"/><rect fill="%236b7280" x="950" y="160" width="50" height="240"/><rect fill="%23374151" x="1020" y="140" width="80" height="260"/><rect fill="%234b5563" x="1120" y="180" width="60" height="220"/></svg>') center/cover;
+}
+
+.neon-glow {
+box-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.hover-lift {
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+transform: translateY(-5px);
+box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+}
+
+.page {
+display: none;
+}
+
+.page.active {
+display: block;
+}
+
+.menu-open {
+transform: translateX(0);
+}
+
+.menu-closed {
+transform: translateX(-100%);
+}
+
+@keyframes pulse-neon {
+0%, 100% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.5); }
+50% { box-shadow: 0 0 30px rgba(139, 92, 246, 0.8); }
+}
+
+.pulse-neon {
+animation: pulse-neon 2s infinite;
+}
+</style>
+</head>
+<body class="gradient-bg text-white min-h-full">
+<!-- Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-gray-900/90 backdrop-blur-sm border-b border-purple-500/30">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo -->
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-blue-600 rounded-lg flex items-center justify-center neon-glow">
+<span class="text-xl font-bold">M</span>
+</div>
+<span class="text-xl font-bold bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">Mayato Life</span>
+</div>
+
+<!-- Menu burger -->
+<button id="menuToggle" class="md:hidden p-2 rounded-lg hover:bg-gray-800 transition-colors">
+<div class="w-6 h-0.5 bg-white mb-1.5"></div>
+<div class="w-6 h-0.5 bg-white mb-1.5"></div>
+<div class="w-6 h-0.5 bg-white"></div>
+</button>
+
+<!-- Menu desktop -->
+<div class="hidden md:flex space-x-8">
+<button onclick="showPage('accueil')" class="nav-link hover:text-purple-400 transition-colors">Accueil</button>
+<button onclick="showPage('apropos')" class="nav-link hover:text-purple-400 transition-colors">À propos</button>
+<button onclick="showPage('metiers')" class="nav-link hover:text-purple-400 transition-colors">Métiers</button>
+<button onclick="showPage('reglement')" class="nav-link hover:text-purple-400 transition-colors">Règlement</button>
+<button onclick="showPage('actualites')" class="nav-link hover:text-purple-400 transition-colors">Actualités</button>
+<button onclick="showPage('contact')" class="nav-link hover:text-purple-400 transition-colors">Contact</button>
+</div>
+</div>
+</div>
+
+<!-- Menu mobile -->
+<div id="mobileMenu" class="md:hidden menu-closed transition-transform duration-300 ease-in-out bg-gray-900/95 backdrop-blur-sm absolute top-full left-0 right-0 z-40">
+<div class="px-4 py-6 space-y-4">
+<button onclick="showPage('accueil')" class="block w-full text-left py-2 hover:text-purple-400 transition-colors">Accueil</button>
+<button onclick="showPage('apropos')" class="block w-full text-left py-2 hover:text-purple-400 transition-colors">À propos</button>
+<button onclick="showPage('metiers')" class="block w-full text-left py-2 hover:text-purple-400 transition-colors">Métiers</button>
+<button onclick="showPage('reglement')" class="block w-full text-left py-2 hover:text-purple-400 transition-colors">Règlement</button>
+<button onclick="showPage('actualites')" class="block w-full text-left py-2 hover:text-purple-400 transition-colors">Actualités</button>
+<button onclick="showPage('contact')" class="block w-full text-left py-2 hover:text-purple-400 transition-colors">Contact</button>
+</div>
+</div>
+</nav>
+
+<!-- Page d'accueil -->
+<div id="accueil" class="page active">
+<div class="city-bg min-h-full flex items-center justify-center pt-16">
+<div class="text-center px-4 max-w-4xl mx-auto">
+<h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-blue-400 to-purple-600 bg-clip-text text-transparent">
+Mayato Life
+</h1>
+<p class="text-xl md:text-2xl mb-8 text-gray-300 leading-relaxed">
+Plongez dans l'univers RP le plus immersif de Fortnite Creative.<br>
+Vivez votre seconde vie dans une ville moderne où tout est possible.
+</p>
+<button onclick="showPage('apropos')" class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover-lift pulse-neon">
+🌟 Découvrir la map
+</button>
+
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-3xl mb-3">🏙️</div>
+<h3 class="text-xl font-semibold mb-2">Ville Immersive</h3>
+<p class="text-gray-400">Une métropole détaillée avec des quartiers uniques</p>
+</div>
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-3xl mb-3">👥</div>
+<h3 class="text-xl font-semibold mb-2">Communauté Active</h3>
+<p class="text-gray-400">Rejoignez des centaines de joueurs passionnés</p>
+</div>
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-3xl mb-3">⚡</div>
+<h3 class="text-xl font-semibold mb-2">Événements Réguliers</h3>
+<p class="text-gray-400">Participez à des events exclusifs chaque semaine</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Page À propos -->
+<div id="apropos" class="page">
+<div class="pt-24 pb-12 px-4 max-w-6xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+À propos de Mayato Life
+</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<h3 class="text-2xl font-semibold mb-6 text-purple-400">Notre Histoire</h3>
+<p class="text-gray-300 mb-6 leading-relaxed">
+Mayato Life est née de la passion de créateurs dévoués qui voulaient offrir l'expérience RP la plus authentique sur Fortnite Creative. Depuis notre lancement, nous avons construit une communauté soudée autour de valeurs communes : le respect, la créativité et l'immersion.
+</p>
+<p class="text-gray-300 mb-6 leading-relaxed">
+Notre équipe travaille sans relâche pour vous proposer des mises à jour régulières, de nouveaux quartiers, des métiers inédits et des événements qui marquent l'histoire de notre ville virtuelle.
+</p>
+
+<h3 class="text-2xl font-semibold mb-6 text-purple-400">Le Concept RP</h3>
+<p class="text-gray-300 leading-relaxed">
+Dans Mayato Life, vous incarnez un citoyen avec sa propre histoire, ses ambitions et ses relations. Que vous choisissiez d'être un entrepreneur ambitieux, un protecteur de l'ordre ou un artiste créatif, chaque interaction compte et façonne l'évolution de notre métropole.
+</p>
+</div>
+
+<div class="space-y-6">
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-xl font-semibold mb-3 text-blue-400">🎯 Notre Mission</h4>
+<p class="text-gray-300">Créer l'expérience RP la plus immersive et accessible sur Fortnite Creative</p>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-xl font-semibold mb-3 text-blue-400">🌟 Nos Valeurs</h4>
+<p class="text-gray-300">Respect mutuel, créativité sans limites et esprit communautaire</p>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-xl font-semibold mb-3 text-blue-400">🚀 Notre Vision</h4>
+<p class="text-gray-300">Devenir la référence du RP francophone sur Fortnite Creative</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Page Métiers -->
+<div id="metiers" class="page">
+<div class="pt-24 pb-12 px-4 max-w-6xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+Métiers & Rôles
+</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-4xl mb-4">👮‍♂️</div>
+<h3 class="text-xl font-semibold mb-3 text-blue-400">Forces de l'Ordre</h3>
+<p class="text-gray-300 mb-4">Maintenez la paix et l'ordre dans Mayato Life. Enquêtez, patruillez et protégez les citoyens.</p>
+<div class="text-sm text-purple-400">• Police • Gendarmerie • Sécurité</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-4xl mb-4">🏥</div>
+<h3 class="text-xl font-semibold mb-3 text-blue-400">Secteur Médical</h3>
+<p class="text-gray-300 mb-4">Sauvez des vies et soignez les blessés. Un rôle essentiel pour la communauté.</p>
+<div class="text-sm text-purple-400">• Médecin • Infirmier • Ambulancier</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-4xl mb-4">🏪</div>
+<h3 class="text-xl font-semibold mb-3 text-blue-400">Commerce</h3>
+<p class="text-gray-300 mb-4">Développez votre empire commercial. Vendez, négociez et prospérez.</p>
+<div class="text-sm text-purple-400">• Vendeur • Entrepreneur • Manager</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-4xl mb-4">🚗</div>
+<h3 class="text-xl font-semibold mb-3 text-blue-400">Transport</h3>
+<p class="text-gray-300 mb-4">Assurez la mobilité des citoyens avec style et professionnalisme.</p>
+<div class="text-sm text-purple-400">• Chauffeur • Livreur • Mécanicien</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-4xl mb-4">🎭</div>
+<h3 class="text-xl font-semibold mb-3 text-blue-400">Divertissement</h3>
+<p class="text-gray-300 mb-4">Animez la ville avec vos talents artistiques et votre créativité.</p>
+<div class="text-sm text-purple-400">• Artiste • DJ • Animateur</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="text-4xl mb-4">🏛️</div>
+<h3 class="text-xl font-semibold mb-3 text-blue-400">Administration</h3>
+<p class="text-gray-300 mb-4">Gérez les affaires publiques et participez aux décisions importantes.</p>
+<div class="text-sm text-purple-400">• Maire • Conseiller • Fonctionnaire</div>
+</div>
+</div>
+
+<div class="mt-12 text-center">
+<div class="bg-gradient-to-r from-purple-600/20 to-blue-600/20 p-8 rounded-lg border border-purple-500/30">
+<h3 class="text-2xl font-semibold mb-4 text-purple-400">Créez Votre Propre Destin</h3>
+<p class="text-gray-300 mb-6">Chaque métier offre des opportunités uniques d'interaction et de développement. Votre créativité est la seule limite !</p>
+<button onclick="showPage('contact')" class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover-lift">
+Rejoindre Maintenant
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Page Règlement -->
+<div id="reglement" class="page">
+<div class="pt-24 pb-12 px-4 max-w-4xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+Règlement RP
+</h2>
+
+<div class="space-y-8">
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h3 class="text-2xl font-semibold mb-4 text-purple-400 flex items-center">
+<span class="mr-3">🎭</span> Règles de Roleplay
+</h3>
+<ul class="space-y-3 text-gray-300">
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Restez toujours dans votre personnage (IC - In Character)</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Respectez l'histoire et la cohérence de votre rôle</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Pas de métagaming (utiliser des infos OOC en IC)</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Le powergaming est strictement interdit</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Acceptez les conséquences de vos actions RP</li>
+</ul>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h3 class="text-2xl font-semibold mb-4 text-purple-400 flex items-center">
+<span class="mr-3">🤝</span> Respect et Comportement
+</h3>
+<ul class="space-y-3 text-gray-300">
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Respectez tous les joueurs, peu importe leur rôle</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Aucune discrimination ou harcèlement toléré</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Gardez un langage approprié en toutes circonstances</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Résolvez les conflits OOC de manière mature</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Aidez les nouveaux joueurs à s'intégrer</li>
+</ul>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h3 class="text-2xl font-semibold mb-4 text-purple-400 flex items-center">
+<span class="mr-3">⚖️</span> Règles Spécifiques
+</h3>
+<ul class="space-y-3 text-gray-300">
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Pas de kill aléatoire (RDM) ou de car kill (VDM)</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Respectez les zones de sécurité (spawn, hôpital)</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Les actions criminelles doivent avoir une raison RP</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Pas de revenge kill après une mort RP</li>
+<li class="flex items-start"><span class="text-blue-400 mr-2">•</span> Utilisez le chat vocal de manière réaliste</li>
+</ul>
+</div>
+
+<div class="bg-gradient-to-r from-red-600/20 to-orange-600/20 p-6 rounded-lg border border-red-500/30">
+<h3 class="text-2xl font-semibold mb-4 text-red-400 flex items-center">
+<span class="mr-3">⚠️</span> Sanctions
+</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+<div class="bg-gray-800/50 p-4 rounded-lg">
+<div class="text-yellow-400 text-xl mb-2">🟡</div>
+<h4 class="font-semibold text-yellow-400">Avertissement</h4>
+<p class="text-sm text-gray-300">Première infraction mineure</p>
+</div>
+<div class="bg-gray-800/50 p-4 rounded-lg">
+<div class="text-orange-400 text-xl mb-2">🟠</div>
+<h4 class="font-semibold text-orange-400">Exclusion Temporaire</h4>
+<p class="text-sm text-gray-300">Récidive ou infraction grave</p>
+</div>
+<div class="bg-gray-800/50 p-4 rounded-lg">
+<div class="text-red-400 text-xl mb-2">🔴</div>
+<h4 class="font-semibold text-red-400">Bannissement</h4>
+<p class="text-sm text-gray-300">Infractions répétées ou très graves</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Page Actualités -->
+<div id="actualites" class="page">
+<div class="pt-24 pb-12 px-4 max-w-6xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+Actualités & Événements
+</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Actualités récentes -->
+<div class="space-y-6">
+<h3 class="text-2xl font-semibold text-purple-400 mb-6">📰 Dernières Nouvelles</h3>
+
+<article class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="flex items-center mb-3">
+<span class="bg-green-500 text-xs px-2 py-1 rounded-full mr-3">NOUVEAU</span>
+<span class="text-gray-400 text-sm">Il y a 2 jours</span>
+</div>
+<h4 class="text-xl font-semibold mb-3 text-blue-400">Nouveau Quartier : District Technologique</h4>
+<p class="text-gray-300 mb-4">Découvrez le tout nouveau quartier high-tech avec ses bureaux futuristes, ses laboratoires et ses startups innovantes. De nouveaux métiers vous attendent !</p>
+<div class="text-purple-400 text-sm">🏢 Nouveaux métiers disponibles • 🔬 Laboratoires interactifs</div>
+</article>
+
+<article class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="flex items-center mb-3">
+<span class="bg-blue-500 text-xs px-2 py-1 rounded-full mr-3">MISE À JOUR</span>
+<span class="text-gray-400 text-sm">Il y a 1 semaine</span>
+</div>
+<h4 class="text-xl font-semibold mb-3 text-blue-400">Amélioration du Système de Transport</h4>
+<p class="text-gray-300 mb-4">Le réseau de transport public a été entièrement repensé avec de nouvelles lignes de métro et des arrêts de bus plus réalistes.</p>
+<div class="text-purple-400 text-sm">🚇 Nouveau métro • 🚌 Lignes de bus étendues</div>
+</article>
+
+<article class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30 hover-lift">
+<div class="flex items-center mb-3">
+<span class="bg-purple-500 text-xs px-2 py-1 rounded-full mr-3">COMMUNAUTÉ</span>
+<span class="text-gray-400 text-sm">Il y a 2 semaines</span>
+</div>
+<h4 class="text-xl font-semibold mb-3 text-blue-400">Mayato Life atteint 1000 membres !</h4>
+<p class="text-gray-300 mb-4">Merci à toute notre incroyable communauté ! Pour célébrer, un événement spécial aura lieu ce weekend avec des récompenses exclusives.</p>
+<div class="text-purple-400 text-sm">🎉 Événement spécial • 🎁 Récompenses exclusives</div>
+</article>
+</div>
+
+<!-- Événements à venir -->
+<div class="space-y-6">
+<h3 class="text-2xl font-semibold text-purple-400 mb-6">🎪 Événements à Venir</h3>
+
+<div class="bg-gradient-to-r from-purple-600/20 to-blue-600/20 p-6 rounded-lg border border-purple-500/30">
+<div class="flex items-center mb-3">
+<span class="bg-red-500 text-xs px-2 py-1 rounded-full mr-3">BIENTÔT</span>
+<span class="text-gray-400 text-sm">Ce weekend</span>
+</div>
+<h4 class="text-xl font-semibold mb-3 text-yellow-400">🏁 Grand Prix de Mayato</h4>
+<p class="text-gray-300 mb-4">Course automobile épique à travers toute la ville ! Inscriptions ouvertes, prix exceptionnels pour les gagnants.</p>
+<div class="text-sm text-purple-400">📅 Samedi 20h • 🏆 Récompenses VIP • 🎫 Inscription gratuite</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<div class="flex items-center mb-3">
+<span class="bg-orange-500 text-xs px-2 py-1 rounded-full mr-3">PROCHAINEMENT</span>
+<span class="text-gray-400 text-sm">Semaine prochaine</span>
+</div>
+<h4 class="text-xl font-semibold mb-3 text-blue-400">🎭 Festival des Arts</h4>
+<p class="text-gray-300 mb-4">Une semaine dédiée à la créativité ! Concours de talents, expositions et spectacles organisés par la communauté.</p>
+<div class="text-sm text-purple-400">🎨 Concours créatifs • 🎵 Concerts live • 🏅 Récompenses artistiques</div>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<div class="flex items-center mb-3">
+<span class="bg-green-500 text-xs px-2 py-1 rounded-full mr-3">SAISONNIER</span>
+<span class="text-gray-400 text-sm">Chaque mois</span>
+</div>
+<h4 class="text-xl font-semibold mb-3 text-blue-400">🌟 Nuit des Étoiles RP</h4>
+<p class="text-gray-300 mb-4">Événement mensuel récompensant les meilleurs roleplayeurs et les moments RP les plus marquants.</p>
+<div class="text-sm text-purple-400">🏆 Récompenses RP • 📸 Galerie communautaire • 🎊 Célébration</div>
+</div>
+
+<!-- Calendrier rapide -->
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-lg font-semibold mb-4 text-purple-400">📅 Calendrier Rapide</h4>
+<div class="space-y-2 text-sm">
+<div class="flex justify-between items-center py-2 border-b border-gray-700">
+<span class="text-gray-300">Réunion Staff</span>
+<span class="text-blue-400">Mercredi 19h</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-700">
+<span class="text-gray-300">Formation Nouveaux</span>
+<span class="text-blue-400">Vendredi 20h</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-gray-300">Event Communauté</span>
+<span class="text-blue-400">Dimanche 21h</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Page Contact -->
+<div id="contact" class="page">
+<div class="pt-24 pb-12 px-4 max-w-4xl mx-auto">
+<h2 class="text-4xl md:text-5xl font-bold text-center mb-12 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+Rejoindre Mayato Life
+</h2>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Liens rapides -->
+<div class="space-y-6">
+<h3 class="text-2xl font-semibold text-purple-400 mb-6">🚀 Accès Rapide</h3>
+
+<div class="bg-gradient-to-r from-purple-600/20 to-blue-600/20 p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-xl font-semibold mb-4 text-blue-400 flex items-center">
+<span class="mr-3">🎮</span> Code de la Map
+</h4>
+<div class="bg-gray-800 p-4 rounded-lg mb-4">
+<code class="text-green-400 text-lg font-mono">1234-5678-9012</code>
+</div>
+<button onclick="copyMapCode()" class="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 px-4 py-3 rounded-lg font-semibold transition-all duration-300 hover-lift">
+📋 Copier le Code
+</button>
+<p class="text-sm text-gray-400 mt-2">Collez ce code dans Fortnite Creative pour rejoindre notre serveur</p>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-xl font-semibold mb-4 text-blue-400 flex items-center">
+<span class="mr-3">💬</span> Discord Officiel
+</h4>
+<p class="text-gray-300 mb-4">Rejoignez notre communauté Discord pour rester connecté, participer aux événements et rencontrer d'autres joueurs !</p>
+<a href="https://discord.gg/mayatolife" target="_blank" rel="noopener noreferrer" class="inline-block w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 px-4 py-3 rounded-lg font-semibold text-center transition-all duration-300 hover-lift">
+🔗 Rejoindre Discord
+</a>
+</div>
+
+<div class="bg-gray-800/50 backdrop-blur-sm p-6 rounded-lg border border-purple-500/30">
+<h4 class="text-xl font-semibold mb-4 text-blue-400">📊 Statistiques</h4>
+<div class="grid grid-cols-2 gap-4 text-center">
+<div>
+<div class="text-2xl font-bold text-purple-400">1000+</div>
+<div class="text-sm text-gray-400">Membres actifs</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-blue-400">24/7</div>
+<div class="text-sm text-gray-400">Serveur ouvert</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-green-400">50+</div>
+<div class="text-sm text-gray-400">Métiers disponibles</div>
+</div>
+<div>
+<div class="text-2xl font-bold text-yellow-400">15+</div>
+<div class="text-sm text-gray-400">Quartiers uniques</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Formulaire de contact -->
+<div>
+<h3 class="text-2xl font-semibold text-purple-400 mb-6">✉️ Nous Contacter</h3>
+
+<form id="contactForm" class="space-y-6">
+<div>
+<label for="nom" class="block text-sm font-medium text-gray-300 mb-2">Nom / Pseudo</label>
+<input type="text" id="nom" name="nom" required class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition-colors">
+</div>
+
+<div>
+<label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email (optionnel)</label>
+<input type="email" id="email" name="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition-colors">
+</div>
+
+<div>
+<label for="sujet" class="block text-sm font-medium text-gray-300 mb-2">Sujet</label>
+<select id="sujet" name="sujet" required class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition-colors">
+<option value="">Choisissez un sujet</option>
+<option value="candidature">Candidature Staff</option>
+<option value="bug">Signaler un Bug</option>
+<option value="suggestion">Suggestion d'Amélioration</option>
+<option value="aide">Demande d'Aide</option>
+<option value="partenariat">Proposition de Partenariat</option>
+<option value="autre">Autre</option>
+</select>
+</div>
+
+<div>
+<label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+<textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-gray-800 border border-gray-600 rounded-lg focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 text-white transition-colors resize-none" placeholder="Décrivez votre demande en détail..."></textarea>
+</div>
+
+<button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover-lift">
+📤 Envoyer le Message
+</button>
+</form>
+
+<div id="formMessage" class="mt-4 p-4 rounded-lg hidden"></div>
+
+<div class="mt-8 p-6 bg-gradient-to-r from-green-600/20 to-blue-600/20 rounded-lg border border-green-500/30">
+<h4 class="text-lg font-semibold mb-3 text-green-400">💡 Conseils pour Débuter</h4>
+<ul class="space-y-2 text-sm text-gray-300">
+<li class="flex items-start"><span class="text-green-400 mr-2">•</span> Lisez attentivement le règlement avant de commencer</li>
+<li class="flex items-start"><span class="text-green-400 mr-2">•</span> Rejoignez Discord pour les formations débutants</li>
+<li class="flex items-start"><span class="text-green-400 mr-2">•</span> N'hésitez pas à demander de l'aide aux autres joueurs</li>
+<li class="flex items-start"><span class="text-green-400 mr-2">•</span> Commencez par observer avant de vous lancer</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// Navigation
+function showPage(pageId) {
+// Cacher toutes les pages
+const pages = document.querySelectorAll('.page');
+pages.forEach(page => page.classList.remove('active'));
+
+// Afficher la page demandée
+document.getElementById(pageId).classList.add('active');
+
+// Fermer le menu mobile
+const mobileMenu = document.getElementById('mobileMenu');
+mobileMenu.classList.remove('menu-open');
+mobileMenu.classList.add('menu-closed');
+
+// Scroll vers le haut
+window.scrollTo(0, 0);
+}
+
+// Menu burger
+document.getElementById('menuToggle').addEventListener('click', function() {
+const mobileMenu = document.getElementById('mobileMenu');
+if (mobileMenu.classList.contains('menu-closed')) {
+mobileMenu.classList.remove('menu-closed');
+mobileMenu.classList.add('menu-open');
+} else {
+mobileMenu.classList.remove('menu-open');
+mobileMenu.classList.add('menu-closed');
+}
+});
+
+// Copier le code de la map
+function copyMapCode() {
+const code = '1234-5678-9012';
+navigator.clipboard.writeText(code).then(function() {
+// Feedback visuel
+const button = event.target;
+const originalText = button.innerHTML;
+button.innerHTML = '✅ Code Copié !';
+button.classList.add('bg-green-600');
+
+setTimeout(() => {
+button.innerHTML = originalText;
+button.classList.remove('bg-green-600');
+}, 2000);
+}).catch(function() {
+// Fallback si clipboard API n'est pas disponible
+const textArea = document.createElement('textarea');
+textArea.value = code;
+document.body.appendChild(textArea);
+textArea.select();
+document.execCommand('copy');
+document.body.removeChild(textArea);
+
+const button = event.target;
+const originalText = button.innerHTML;
+button.innerHTML = '✅ Code Copié !';
+button.classList.add('bg-green-600');
+
+setTimeout(() => {
+button.innerHTML = originalText;
+button.classList.remove('bg-green-600');
+}, 2000);
+});
+}
+
+// Formulaire de contact
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+e.preventDefault();
+
+const formMessage = document.getElementById('formMessage');
+formMessage.className = 'mt-4 p-4 rounded-lg bg-green-600/20 border border-green-500/30 text-green-400';
+formMessage.innerHTML = '✅ Message envoyé avec succès ! Nous vous répondrons bientôt sur Discord.';
+formMessage.classList.remove('hidden');
+
+// Reset du formulaire
+this.reset();
+
+// Cacher le message après 5 secondes
+setTimeout(() => {
+formMessage.classList.add('hidden');
+}, 5000);
+});
+
+// Fermer le menu mobile en cliquant sur les liens
+document.querySelectorAll('#mobileMenu button').forEach(button => {
+button.addEventListener('click', function() {
+const mobileMenu = document.getElementById('mobileMenu');
+mobileMenu.classList.remove('menu-open');
+mobileMenu.classList.add('menu-closed');
+});
+});
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990afb849602e211',t:'MTc2MDgyMTQwNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
